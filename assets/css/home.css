@@ -237,23 +237,13 @@ html[data-theme="dark"] .entrance-icon-feedback { color: #c3a8ff; background: #3
   .home-page .entrance-card, .home-page .entrance-card:nth-child(n+4) { grid-column: auto; min-height: 176px; padding: 22px; }
 }
 
-/* ---- Featured MiniHub card: white at rest (same as the other cards), blue only on hover ---- */
+/* ---- Featured MiniHub card: same look as the other cards (rest and hover) ---- */
 .home-page .entrance-card-featured {
   background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(255,255,255,.84));
   border-color: rgba(255,255,255,.9);
-  box-shadow: 0 10px 34px rgba(29,60,110,.09), inset 0 1px 0 rgba(255,255,255,.9);
-}
-.home-page .entrance-card-featured:not(:hover)::after { opacity: 0; animation: none; }
-.home-page .entrance-card-featured:hover, .home-page .entrance-card-featured:focus-visible {
-  background: linear-gradient(145deg, #eef5ff 0%, #cfe2ff 55%, #b9d6ff 100%);
-  border-color: rgba(70,135,245,.7);
 }
 html[data-theme="dark"] .home-page .entrance-card-featured {
   background: linear-gradient(145deg, rgba(24,38,60,.94), rgba(18,30,48,.86));
   border-color: rgba(120,160,220,.16);
-  box-shadow: 0 10px 34px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.06);
 }
-html[data-theme="dark"] .home-page .entrance-card-featured:hover, html[data-theme="dark"] .home-page .entrance-card-featured:focus-visible {
-  background: linear-gradient(145deg, rgba(36,72,128,.96), rgba(24,52,98,.92) 60%, rgba(20,44,86,.9));
-  border-color: rgba(100,160,255,.55);
-}
+.home-page .entrance-card-featured:not(:hover)::after { opacity: 0; animation: none; }
