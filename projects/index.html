@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="/assets/css/projects.css">
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/home.js" defer></script>
+  <script src="/assets/js/downloads.js" defer></script>
 </head>
 <body class="home-page sub-page">
   <div class="home-bg" aria-hidden="true">
@@ -58,7 +59,7 @@
         <div class="mh-hero-logo"><img src="/assets/images/minihub_logo.png" alt="MiniHub Logo" width="124" height="124"></div>
         <div class="mh-hero-copy">
           <h1 id="page-title">MiniHub 遊戲中心</h1>
-          <p>選擇版本。網頁版免安裝、直接開啟；Windows 與 Android 版本準備中。</p>
+          <p>選擇版本。網頁版免安裝、直接開啟；也可下載 Windows 與 Android 版本。</p>
           <div class="mh-hero-actions"><a class="mh-cta" href="/MiniHub/">立即遊玩 <b aria-hidden="true">↗</b></a></div>
         </div>
       </div>
@@ -70,19 +71,29 @@
           <h3>網頁版</h3><p>免安裝，直接開啟。</p>
           <div class="project-card-bottom"><span>立即遊玩</span><b aria-hidden="true">↗</b></div>
         </a>
-        <div class="project-card" data-search="minihub windows pc desktop 電腦 桌面版 安裝包 更新包">
-          <div class="project-card-top"><div class="project-icon icon-windows icon-img"><img src="/assets/images/windows_logo.png" alt="" width="56" height="56"></div><span class="status-pill status-planned">準備中</span></div>
-          <h3>Windows 版本下載</h3><p>下載尚未開放。</p>
-          <div class="project-card-bottom is-muted"><span>尚未開放</span><b aria-hidden="true">—</b></div>
-        </div>
-        <div class="project-card" data-search="minihub android mobile phone apk 手機 平板 行動版 安裝包 更新包">
-          <div class="project-card-top"><div class="project-icon icon-android icon-img"><img src="/assets/images/android_logo.png" alt="" width="56" height="56"></div><span class="status-pill status-planned">準備中</span></div>
-          <h3>Android 版本下載</h3><p>下載尚未開放。</p>
-          <div class="project-card-bottom is-muted"><span>尚未開放</span><b aria-hidden="true">—</b></div>
-        </div>
+        <a class="project-card" href="#windows" role="button" aria-haspopup="dialog" data-platform="windows" data-search="minihub windows pc desktop 電腦 桌面版 安裝包 更新包">
+          <div class="project-card-top"><div class="project-icon icon-windows icon-img"><img src="/assets/images/windows_logo.png" alt="" width="56" height="56"></div><span class="status-pill status-planned" data-role="pill">載入中</span></div>
+          <h3>Windows 版本下載</h3><p data-role="desc">正在取得最新版本…</p>
+          <div class="project-card-bottom"><span>下載・安裝教學・更新日誌</span><b aria-hidden="true">↗</b></div>
+        </a>
+        <a class="project-card" href="#android" role="button" aria-haspopup="dialog" data-platform="android" data-search="minihub android mobile phone apk 手機 平板 行動版 安裝包 更新包">
+          <div class="project-card-top"><div class="project-icon icon-android icon-img"><img src="/assets/images/android_logo.png" alt="" width="56" height="56"></div><span class="status-pill status-planned" data-role="pill">載入中</span></div>
+          <h3>Android 版本下載</h3><p data-role="desc">正在取得最新版本…</p>
+          <div class="project-card-bottom"><span>下載・安裝教學・更新日誌</span><b aria-hidden="true">↗</b></div>
+        </a>
       </div>
     </section>
   </main>
+  <dialog class="dl-modal" id="dl-modal" aria-labelledby="dl-title">
+    <div class="dl-panel">
+      <div class="dl-head">
+        <div class="dl-icon"><img id="dl-icon" src="" alt="" width="44" height="44"></div>
+        <div class="dl-head-copy"><h2 id="dl-title"></h2><span class="dl-ver" id="dl-ver"></span></div>
+        <button class="dl-close" id="dl-close" type="button" aria-label="關閉">×</button>
+      </div>
+      <div class="dl-body" id="dl-body"></div>
+    </div>
+  </dialog>
   <footer class="site-footer">
     <div class="page-width footer-inner footer-simple">
       <p>© 加加研究室</p>
