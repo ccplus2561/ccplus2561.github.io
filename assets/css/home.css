@@ -236,3 +236,17 @@ html[data-theme="dark"] .entrance-icon-feedback { color: #c3a8ff; background: #3
   .home-page .entrance-grid { grid-template-columns: 1fr; }
   .home-page .entrance-card, .home-page .entrance-card:nth-child(n+4) { grid-column: auto; min-height: 176px; padding: 22px; }
 }
+
+/* ---- Featured MiniHub card: clearly blue at rest (not white like the others) ---- */
+.home-page .entrance-card-featured {
+  background: linear-gradient(145deg, #eef5ff 0%, #cfe2ff 55%, #b9d6ff 100%);
+  border-color: rgba(70,135,245,.7);
+  box-shadow: 0 14px 38px rgba(44,117,239,.24), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.home-page .entrance-card-featured .entrance-copy small { color: #3d5a86; }
+html[data-theme="dark"] .home-page .entrance-card-featured {
+  background: linear-gradient(145deg, rgba(36,72,128,.96), rgba(24,52,98,.92) 60%, rgba(20,44,86,.9));
+  border-color: rgba(100,160,255,.55);
+  box-shadow: 0 14px 38px rgba(30,90,200,.3), inset 0 1px 0 rgba(255,255,255,.1);
+}
+html[data-theme="dark"] .home-page .entrance-card-featured .entrance-copy small { color: #b4cdf0; }
