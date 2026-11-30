@@ -21,6 +21,7 @@
       ext: 'apk',
       json: '/updates/minihub/android.json',
       icon: '/assets/images/android_logo.png',
+      note: '需 Android 10 以上（含 10）才能安裝與使用',
       tutorial: [
         '點「下載 {file}」，會開啟下載頁面，依頁面指示下載檔案。',
         '下載完成後，開啟 {file} 進行安裝。',
@@ -129,10 +130,11 @@
     }
 
     // home view: three actions
+    if (cfg.note) body.appendChild(el('div', 'dl-note', '⚠ ' + cfg.note));
     var ready = info && isSafeUrl(info.download_url);
     var dl;
     if (ready) {
-      dl = actionRow('a', '⬇', '下載 ' + fileName(key, info.latest_ver), '開啟下載頁面（最新版本 ' + info.latest_ver + '）', true);
+      dl = actionRow('a', '⬇', '下載 ' + fileName(key, info.latest_ver), '前往下載頁面', true);
       dl.href = info.download_url;
       dl.target = '_blank';
       dl.rel = 'noopener noreferrer';
@@ -194,7 +196,7 @@
       pill.textContent = '';
       pill.appendChild(document.createElement('i'));
       pill.appendChild(document.createTextNode(' ' + info.latest_ver));
-      desc.textContent = '最新版本 ' + info.latest_ver + '，點擊下載。';
+      desc.textContent = PLATFORMS[key].note ? PLATFORMS[key].note + '。' : '最新版本 ' + info.latest_ver + '，點擊下載。';
     } else {
       pill.className = 'status-pill status-planned';
       pill.textContent = '暫時無法取得';
