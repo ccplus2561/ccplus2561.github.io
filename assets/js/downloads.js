@@ -31,6 +31,7 @@
     }
   };
 
+  var MAX_LOG = 3;    // changelog shows only the latest N versions
   var data = {};      // platform -> parsed json (or null on failure)
   var current = null; // platform currently shown in the modal
   var lastTrigger = null;
@@ -123,7 +124,8 @@
     if (view === 'changelog') {
       body.appendChild(backButton());
       body.appendChild(el('h3', 'dl-section-title', '更新日誌'));
-      var history = info && Array.isArray(info.history) ? info.history : [];
+      var all = info && Array.isArray(info.history) ? info.history : [];
+      var history = all.slice(0, MAX_LOG);
       if (!history.length) {
         body.appendChild(el('p', 'dl-empty', '目前沒有更新紀錄。'));
         return;
@@ -141,6 +143,7 @@
         list.appendChild(item);
       });
       body.appendChild(list);
+      if (all.length > MAX_LOG) body.appendChild(el('p', 'dl-log-hint', '僅顯示最近 ' + MAX_LOG + ' 次更新'));
       return;
     }
 
@@ -175,7 +178,7 @@
     tut.addEventListener('click', function () { render('tutorial'); });
     body.appendChild(tut);
 
-    var log = actionRow('button', 'log', '更新日誌', info && info.history ? '共 ' + info.history.length + ' 個版本' : '查看版本紀錄');
+    var log = actionRow('button', 'log', '更新日誌', '查看最近更新內容');
     log.type = 'button';
     log.addEventListener('click', function () { render('changelog'); });
     body.appendChild(log);
@@ -198,10 +201,28 @@
     }
   }
 
+  var closing = false;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function close() {
-    if (modal.open && typeof modal.close === 'function') modal.close();
-    else modal.removeAttribute('open');
+    if (!modal.open || closing) return;
+    function finish() {
+      closing = false;
+      modal.classList.remove('is-closing');
+      if (typeof modal.close === 'function') modal.close();
+      else modal.removeAttribute('open');
+    }
+    if (reduceMotion) { finish(); return; }
+    closing = true;
+    modal.classList.add('is-closing');
+    setTimeout(finish, 200);
   }
+
+  // Esc key also plays the closing animation
+  modal.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    close();
+  });
 
   modal.addEventListener('close', function () {
     if (lastTrigger) lastTrigger.focus();
