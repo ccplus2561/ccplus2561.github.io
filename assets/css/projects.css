@@ -293,3 +293,8 @@ html[data-theme="dark"] .dl-note-copy small { color: #f0b85a; }
 @media (max-width: 700px) {
   .sub-page .project-card[data-platform] .project-card-bottom { font-size: 14.5px; }
 }
+
+/* ---- Web-version card: same look as the Windows / Android cards ---- */
+.sub-page .project-card-featured { background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(255,255,255,.84)); border-color: rgba(255,255,255,.9); }
+html[data-theme="dark"] .sub-page .project-card-featured { background: linear-gradient(145deg, rgba(24,38,60,.94), rgba(18,30,48,.86)); border-color: rgba(120,160,220,.16); }
+.sub-page .project-card-featured:not(:hover)::after { opacity: 0; animation: none; }
