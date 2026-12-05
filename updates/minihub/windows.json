@@ -1,9 +1,19 @@
 {
   "app": "MiniHub",
   "platform": "windows",
-  "latest_ver": "v26.1128.1",
-  "download_url": "https://mega.nz/file/e0YBzTYJ#nPvQ1Mf7-TahfeTF5a2fUkL6xcJiyLWW_ikzVWs6xf4",
+  "latest_ver": "v26.1205.1",
+  "download_url": "https://mega.nz/file/Dho3QaJY#7EpaY6hpiscL3hqPqCSMNp7VblMRumPqfxRe1eQAJuA",
   "history": [
+    {
+      "ver": "v26.1205.1",
+      "notes": [
+        "1. 新增本地訪客成績儲存",
+        "2. 優化應用程式通知介面",
+        "3. 新增懸浮氣泡快捷設定",
+        "4. 支援效能與硬體優化調整",
+        "5. 支援顯示相關參數設定"
+      ]
+    },
     {
       "ver": "v26.1128.1",
       "notes": [
@@ -13,8 +23,7 @@
     {
       "ver": "v26.1101.1",
       "notes": [
-        "1.開發測試",
-        "2.開發測試"
+        "1.開發測試"
       ]
     }
   ]
