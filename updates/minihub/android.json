@@ -1,13 +1,22 @@
 {
   "platform": "android",
-  "latest_ver": "v26.1128.1",
-  "download_url": "https://mega.nz/file/u04A0Jaa#fChkSqqni6pgkbsI8ADLC86qtH1T9_xpHcg9Nfa_-hY",
+  "latest_ver": "v26.1208.1",
+  "download_url": "https://mega.nz/file/ywo0zZTR#hOo5zz1Iakf7nEHqAOGyjaGhxXTJE-ha3qGDTU4WHZE",
   "history": [
+    {
+      "ver": "v26.1208.1",
+      "notes": [
+        "1. 新增本地訪客成績儲存",
+        "2. 優化應用程式通知介面",
+        "3. 新增懸浮氣泡快捷設定",
+        "4. 支援效能與硬體優化調整",
+        "5. 支援顯示相關參數設定"
+      ]
+    },
     {
       "ver": "v26.1128.1",
       "notes": [
-        "MiniHub Android 初始版本發布",
-        "支援啟動時自動檢查版本更新與跨版本日誌彙整"
+        "MiniHub Android 初始版本發布"
       ]
     }
   ]
