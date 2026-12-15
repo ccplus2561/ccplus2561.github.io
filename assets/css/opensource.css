@@ -33,3 +33,11 @@
   .os-search input::placeholder { color: var(--muted); font-weight: 500; }
   html[data-theme="dark"] .os-search { background: linear-gradient(135deg, rgba(28,48,78,.95), rgba(22,40,68,.9)); border-color: rgba(90,140,220,.45); }
 }
+
+/* 手機版：標題與說明移到 Logo 右側 */
+@media (max-width: 700px) {
+  .opensource-page .page-hero { row-gap: 0; }
+  .opensource-page .page-hero .mh-hero-logo { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .opensource-page .page-hero h1 { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 8px; font-size: clamp(28px, 8.4vw, 34px); line-height: 1.2; }
+  .opensource-page .page-hero .mh-hero-copy > p { grid-column: 2; grid-row: 2; align-self: start; margin: 0; font-size: 14.5px; line-height: 1.6; }
+}

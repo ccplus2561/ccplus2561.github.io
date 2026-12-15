@@ -37,3 +37,11 @@ html[data-theme="dark"] .fb-status.is-error { color: #ff8b8b; }
   .fb-row { grid-template-columns: 1fr; gap: 18px; }
   .fb-actions .mh-cta, .fb-copy { width: 100%; justify-content: center; }
 }
+
+/* 手機版：標題與說明移到 Logo 右側 */
+@media (max-width: 700px) {
+  .feedback-page .page-hero { row-gap: 0; }
+  .feedback-page .page-hero .mh-hero-logo { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .feedback-page .page-hero h1 { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 8px; font-size: clamp(28px, 8.4vw, 34px); line-height: 1.2; }
+  .feedback-page .page-hero .mh-hero-copy > p { grid-column: 2; grid-row: 2; align-self: start; margin: 0; font-size: 14.5px; line-height: 1.6; }
+}
