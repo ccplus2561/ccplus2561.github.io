@@ -65,12 +65,23 @@ body > .site-footer { flex: 0 0 auto; margin-top: auto; }
 @media (max-width: 360px) {
   .sub-page .project-card h3 { white-space: normal; font-size: 18px; }
   .home-page .entrance-copy strong { white-space: normal; font-size: 21px; }
-  .os-filter { gap: 8px; }
-  .os-filter-btn { padding-inline: 16px; }
 }
 
 /* 橫向手機（高度很矮）：縮小上方留白 */
 @media (max-height: 500px) and (orientation: landscape) {
   .sub-page .page-hero { padding-top: 14px; }
   .home-page .simple-lobby { padding-top: 20px; }
+}
+
+/* 開源作品庫分類按鈕（全部 / Windows / Android / Arduino）：手機版四等分一排，不換行、不需左右滑 */
+@media (max-width: 700px) {
+  .os-filter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .os-filter-btn { min-width: 0; padding: 0 4px; font-size: 15px; white-space: nowrap; text-align: center; }
+}
+@media (max-width: 360px) {
+  .os-filter { gap: 6px; }
+  .os-filter-btn { padding: 0 2px; font-size: 14px; }
+}
+@media (max-width: 330px) {
+  .os-filter-btn { font-size: 13px; }
 }
