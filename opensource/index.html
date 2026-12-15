@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="/assets/css/opensource.css">
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/home.js" defer></script>
+  <script src="/assets/js/opensource.js" defer></script>
 </head>
 <body class="home-page sub-page">
   <div class="home-bg" aria-hidden="true">
@@ -63,7 +64,32 @@
         </div>
       </div>
     </section>
+    <section class="projects-section page-width content-section" aria-label="開源作品清單">
+      <div class="os-filter" role="group" aria-label="平台篩選">
+        <button class="os-filter-btn is-active" type="button" data-filter="all" aria-pressed="true">全部</button>
+        <button class="os-filter-btn" type="button" data-filter="windows" aria-pressed="false">Windows</button>
+        <button class="os-filter-btn" type="button" data-filter="android" aria-pressed="false">Android</button>
+      </div>
+      <div class="project-grid" id="project-grid">
+        <a class="project-card project-card-featured" href="#screentoolkit" role="button" aria-haspopup="dialog" data-app="screentoolkit" data-tags="windows">
+          <div class="project-card-top"><div class="project-icon icon-img"><img src="/assets/images/screentoolkit_logo.svg" alt="" width="56" height="56"></div><span class="status-pill status-planned" data-role="pill">載入中</span></div>
+          <h3>ScreenToolkit (螢幕工具組)</h3><p>螢幕錄影、放大、滑鼠效果等螢幕小工具。<span class="os-tag">Windows</span></p>
+          <div class="project-card-bottom"><span>下載・安裝教學・更新日誌</span><b aria-hidden="true">↗</b></div>
+        </a>
+      </div>
+      <p class="os-empty" id="os-empty" hidden>這個分類目前沒有作品，敬請期待。</p>
+    </section>
   </main>
+  <dialog class="dl-modal" id="dl-modal" aria-labelledby="dl-title">
+    <div class="dl-panel">
+      <div class="dl-head">
+        <div class="dl-icon"><img id="dl-icon" src="" alt="" width="44" height="44"></div>
+        <div class="dl-head-copy"><h2 id="dl-title"></h2><span class="dl-ver" id="dl-ver"></span></div>
+        <button class="dl-close" id="dl-close" type="button" aria-label="關閉">×</button>
+      </div>
+      <div class="dl-body" id="dl-body"></div>
+    </div>
+  </dialog>
   <footer class="site-footer">
     <div class="page-width footer-inner footer-simple">
       <p>© 加加研究室</p>

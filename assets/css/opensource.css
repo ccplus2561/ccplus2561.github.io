@@ -8,3 +8,16 @@
 @media (max-width: 700px) {
   .os-hero-icon svg { width: 92px; height: 92px; padding: 24px; border-radius: 24px; }
 }
+
+/* Filter bar (全部 / Windows / Android) */
+.os-filter { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+.os-filter-btn { padding: 10px 22px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
+.os-filter-btn:hover { color: var(--blue); border-color: var(--blue-2); transform: translateY(-1px); }
+.os-filter-btn.is-active { color: #fff; border-color: transparent; background: linear-gradient(135deg, #4a95ff, #2459d6); box-shadow: 0 8px 20px rgba(52,125,244,.3); }
+.os-filter-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.os-empty { margin: 20px 0 0; color: var(--muted); font-size: 16px; }
+.os-tag { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); font-size: 13px; font-weight: 800; vertical-align: middle; }
+.sub-page .project-card[hidden] { display: none; }
+@media (max-width: 700px) {
+  .os-filter-btn { padding: 8px 18px; font-size: 15px; }
+}
