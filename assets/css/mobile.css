@@ -1,0 +1,76 @@
+/* 手機版整體優化 — 最後載入，覆蓋其他樣式（index / projects / opensource / feedback / updates / routes） */
+
+/* ---------- 全尺寸共用 ---------- */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+a, button, [role="button"], input, select, textarea, label, summary { touch-action: manipulation; }
+
+/* 頁尾固定在頁面最底：內容太短（例如篩選後沒有作品）時，© 加加研究室 也不會飄到半空 */
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; }
+body > .site-footer { flex: 0 0 auto; margin-top: auto; }
+
+/* 觸控裝置：不要卡住 hover 狀態，改用按下回饋 */
+@media (hover: none) {
+  .home-page .entrance-card:hover, .sub-page a.project-card:hover { --ty: 0px; --rx: 0deg; --ry: 0deg; }
+  .home-page .entrance-card:hover .entrance-icon, .sub-page a.project-card:hover .project-icon { transform: none; animation-play-state: running; }
+  .home-page .entrance-card:hover .entrance-arrow, .sub-page a.project-card:hover .project-card-bottom b { transform: none; }
+  .home-page .entrance-card:hover .entrance-copy::before { left: -60%; }
+  .os-filter-btn:hover { transform: none; }
+  .home-page .entrance-card, .sub-page a.project-card, .dl-act, .os-filter-btn, .mh-cta, .back-lobby-btn { transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease; }
+  .home-page .entrance-card:active, .sub-page a.project-card:active { transform: scale(.975); }
+  .dl-act:active, .os-filter-btn:active, .mh-cta:active, .back-lobby-btn:active { transform: scale(.97); }
+  .home-spot, .home-grid-hot { display: none; }
+}
+
+/* ---------- 手機版（≤ 700px）---------- */
+@media (max-width: 700px) {
+  html, body { overflow-x: clip; }
+
+  /* 觸控目標至少 44px */
+  .menu-toggle, .theme-toggle { width: 44px; height: 44px; border-radius: 12px; }
+  .nav-link { padding: 14px 8px; }
+  .os-filter-btn { min-height: 44px; }
+  .dl-close, .dl-back { min-height: 44px; }
+
+  /* 選單：太長時可捲動；背景不跟著捲 */
+  .site-nav { max-height: calc(100vh - 68px); max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain; }
+
+  /* 「回到大廳」浮動按鈕：捲到底時停在頁尾上方，不再蓋住 © 加加研究室（--back-lift 由 site.js 計算） */
+  .sub-page .back-lobby-btn { bottom: calc(16px + env(safe-area-inset-bottom, 0px) + var(--back-lift, 0px)); }
+  .sub-page .site-footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .site-footer .footer-simple { min-height: 56px; }
+  .site-footer .footer-simple p { padding: 4px 0; }
+  .sub-page main { padding-bottom: 20px; }
+
+  /* 版面保護：長字不撐破卡片 */
+  .sub-page .project-card > *, .home-page .entrance-card > * { min-width: 0; }
+  .home-page .entrance-copy strong, .home-page .entrance-copy small, .sub-page .project-card p { overflow-wrap: anywhere; }
+
+  /* 表單：16px 以上避免 iOS 聚焦時自動放大 */
+  input, select, textarea { font-size: 16px; }
+
+  /* 彈出視窗：用動態視窗高度（網址列收合時不被切掉）、背景不跟著捲 */
+  .dl-modal { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .dl-panel { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+  .dl-body { overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+  body:has(.dl-modal[open]) { overflow: hidden; }
+
+  /* 效能：減少手機上昂貴的模糊與背景效果 */
+  .home-page .home-blob { filter: blur(40px); }
+  .home-page .entrance-card, .sub-page .project-card, .fb-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .home-marquee-track { will-change: transform; }
+}
+
+/* 小螢幕（≤ 360px）：標題允許換行，避免與右側標籤擠在一起 */
+@media (max-width: 360px) {
+  .sub-page .project-card h3 { white-space: normal; font-size: 18px; }
+  .home-page .entrance-copy strong { white-space: normal; font-size: 21px; }
+  .os-filter { gap: 8px; }
+  .os-filter-btn { padding-inline: 16px; }
+}
+
+/* 橫向手機（高度很矮）：縮小上方留白 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .sub-page .page-hero { padding-top: 14px; }
+  .home-page .simple-lobby { padding-top: 20px; }
+}
