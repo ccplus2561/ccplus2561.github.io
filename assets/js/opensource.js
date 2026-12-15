@@ -9,7 +9,7 @@
       name: 'ScreenToolkit (螢幕工具組)',
       short: 'ScreenToolkit',
       json: '/updates/Windows/screentoolkit.json',
-      icon: '/assets/images/screentoolkit_logo.svg',
+      icon: '/assets/images/screentoolkit_logo.png',
       tutorial: [
         '點「下載 ScreenToolkit 應用程式」，會開啟下載頁面，依頁面指示下載檔案。',
         '下載完成後，若是壓縮檔請先解壓縮，再雙擊 ScreenToolkit 開始執行或安裝。',
@@ -95,6 +95,10 @@
     return node;
   }
 
+  function hasLog(info) {
+    return !!(info && Array.isArray(info.history) && info.history.length);
+  }
+
   function backButton() {
     var btn = el('button', 'dl-back', '← 返回');
     btn.type = 'button';
@@ -163,10 +167,13 @@
     tut.addEventListener('click', function () { render('tutorial'); });
     body.appendChild(tut);
 
-    var log = actionRow('button', 'log', '更新日誌', '查看最近更新內容');
-    log.type = 'button';
-    log.addEventListener('click', function () { render('changelog'); });
-    body.appendChild(log);
+    // 沒有更新紀錄（history 為空）時自動隱藏「更新日誌」
+    if (hasLog(info)) {
+      var log = actionRow('button', 'log', '更新日誌', '查看最近更新內容');
+      log.type = 'button';
+      log.addEventListener('click', function () { render('changelog'); });
+      body.appendChild(log);
+    }
   }
 
   function open(key, trigger) {
@@ -211,6 +218,8 @@
   function updateCard(card, key) {
     var info = data[key];
     var pill = card.querySelector('[data-role="pill"]');
+    var bottom = card.querySelector('[data-role="bottom"]');
+    if (bottom) bottom.textContent = hasLog(info) ? '下載・安裝教學・更新日誌' : '下載・安裝教學';
     if (info && info.latest_ver) {
       pill.className = 'status-pill status-live';
       pill.textContent = '';
