@@ -248,8 +248,9 @@ html[data-theme="dark"] .home-page .entrance-card-featured {
 }
 .home-page .entrance-card-featured:not(:hover)::after { opacity: 0; animation: none; }
 
-/* 首頁入口專屬 Logo（教學部落格 / YouTube / 開源作品庫 / 意見回報） */
-.home-page .entrance-logo-blog { box-shadow: 0 10px 22px rgba(21,122,106,.32); }
-.home-page .entrance-logo-youtube { box-shadow: 0 10px 22px rgba(209,31,44,.32); }
-.home-page .entrance-logo-opensource { box-shadow: 0 10px 22px rgba(217,102,26,.32); }
-.home-page .entrance-logo-feedback { box-shadow: 0 10px 22px rgba(91,51,196,.32); }
+/* 首頁入口專屬 Logo（教學部落格 / YouTube / 開源作品庫 / 意見回報）：陰影跟著圖形外框 */
+.home-page .entrance-icon-logo[class*="entrance-logo-"] { box-shadow: none; border-radius: 0; }
+.home-page .entrance-logo-blog { filter: drop-shadow(0 10px 12px rgba(21,122,106,.34)); }
+.home-page .entrance-logo-youtube { filter: drop-shadow(0 10px 12px rgba(209,31,44,.34)); }
+.home-page .entrance-logo-opensource { filter: drop-shadow(0 10px 12px rgba(217,102,26,.34)); }
+.home-page .entrance-logo-feedback { filter: drop-shadow(0 10px 12px rgba(91,51,196,.34)); }

@@ -5,12 +5,14 @@
   </defs>
   <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
   <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#shine)"/>
-  <path d="M180 170v172M180 300c0-60 152-20 152-96" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
-  <circle cx="180" cy="150" r="42" fill="#fff"/>
-  <circle cx="180" cy="362" r="42" fill="#fff"/>
-  <circle cx="332" cy="184" r="42" fill="#fff"/>
-  <circle cx="180" cy="150" r="16" fill="#e0701f"/>
-  <circle cx="180" cy="362" r="16" fill="#e0701f"/>
-  <circle cx="332" cy="184" r="16" fill="#e0701f"/>
-  <path d="M388 340c0-22 30-26 38-6 8-20 38-16 38 6 0 24-38 52-38 52s-38-28-38-52Z" transform="translate(-30 20) scale(.95)" fill="#fff"/>
+  <path d="M120 296L80 226h112l16 70Z" fill="#ffe3c2"/>
+  <path d="M392 296l40-70H320l-16 70Z" fill="#ffe3c2"/>
+  <rect x="120" y="290" width="272" height="150" rx="26" fill="#fff"/>
+  <rect x="120" y="290" width="272" height="44" rx="22" fill="#ffd9ac"/>
+  <rect x="216" y="352" width="80" height="22" rx="11" fill="#e0701f" opacity=".85"/>
+  <path d="M204 102l-46 44 46 44M308 102l46 44-46 44" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M276 92l-40 108" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+  <circle cx="96" cy="140" r="11" fill="#ffe27a"/>
+  <circle cx="420" cy="118" r="9" fill="#ffe27a"/>
+  <path d="M412 188l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#ffe27a" transform="translate(-8 8)"/>
 </svg>

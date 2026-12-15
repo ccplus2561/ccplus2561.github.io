@@ -8,6 +8,4 @@
   <path d="M118 118h276a38 38 0 0 1 38 38v174a38 38 0 0 1-38 38H252l-86 74v-74h-48a38 38 0 0 1-38-38V156a38 38 0 0 1 38-38Z" fill="#fff"/>
   <path d="M256 168v96" stroke="#6a40d8" stroke-width="30" stroke-linecap="round"/>
   <circle cx="256" cy="320" r="19" fill="#6a40d8"/>
-  <circle cx="400" cy="126" r="54" fill="#ff7aa8"/>
-  <path d="M400 156c-26-18-34-30-34-42 0-10 8-18 18-18 7 0 13 4 16 10 3-6 9-10 16-10 10 0 18 8 18 18 0 12-8 24-34 42Z" fill="#fff"/>
 </svg>
