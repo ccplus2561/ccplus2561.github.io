@@ -9,11 +9,27 @@
       ext: 'exe',
       json: '/updates/minihub/windows.json',
       icon: '/assets/images/windows_logo.png',
-      tutorial: [
-        '點「下載 MiniHub 應用程式」，會開啟下載頁面，依頁面指示下載檔案。',
-        '下載完成後，雙擊 {file} 開始安裝或執行。',
-        '若出現「Windows 已保護您的電腦」，點「其他資訊」→「仍要執行」。',
-        '完成後即可開啟 MiniHub 遊玩。'
+      // 依瀏覽器分開的安裝教學（教學頁上方會出現切換按鈕）
+      browsers: [
+        {
+          id: 'chrome',
+          label: 'Chrome',
+          tutorial: [
+            '點「下載 MiniHub 應用程式」，會進入「MEGA 雲端硬碟」，點擊「下載」按鈕，依頁面指示選擇下載位置。',
+            '若出現「Windows 已保護您的電腦」，點「其他資訊」→「仍要執行」。',
+            '完成後即可開啟 MiniHub 遊玩。'
+          ]
+        },
+        {
+          id: 'edge',
+          label: 'Edge',
+          tutorial: [
+            '點「下載 MiniHub 應用程式」，會進入「MEGA 雲端硬碟」，點擊「下載」按鈕，再點「另存新檔」按鈕，依頁面指示選擇下載位置。',
+            '點「⋯」→「保留」→「⌵」→「仍要保留」。',
+            '若出現「Windows 已保護您的電腦」，點「其他資訊」→「仍要執行」。',
+            '完成後即可開啟 MiniHub 遊玩。'
+          ]
+        }
       ]
     },
     android: {
@@ -35,6 +51,7 @@
   var data = {};      // platform -> parsed json (or null on failure)
   var current = null; // platform currently shown in the modal
   var lastTrigger = null;
+  var browserId = 'chrome'; // 安裝教學目前選的瀏覽器
 
   var modal = document.getElementById('dl-modal');
   var body = document.getElementById('dl-body');
@@ -112,9 +129,25 @@
     if (view === 'tutorial') {
       body.appendChild(backButton());
       body.appendChild(el('h3', 'dl-section-title', '安裝教學'));
+      var steps = cfg.tutorial;
+      if (cfg.browsers) {
+        var tabs = el('div', 'dl-tabs');
+        tabs.setAttribute('role', 'tablist');
+        cfg.browsers.forEach(function (b) {
+          var on = b.id === browserId;
+          var t = el('button', 'dl-tab' + (on ? ' is-active' : ''), b.label);
+          t.type = 'button';
+          t.setAttribute('role', 'tab');
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.addEventListener('click', function () { browserId = b.id; render('tutorial'); });
+          tabs.appendChild(t);
+          if (on) steps = b.tutorial;
+        });
+        body.appendChild(tabs);
+      }
       var ol = el('ol', 'dl-steps');
       var file = info ? fileName(key, info.latest_ver) : 'MiniHub.' + cfg.ext;
-      cfg.tutorial.forEach(function (step) {
+      steps.forEach(function (step) {
         ol.appendChild(el('li', null, step.replace(/\{file\}/g, file)));
       });
       body.appendChild(ol);

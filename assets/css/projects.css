@@ -282,6 +282,11 @@ html[data-theme="dark"] .mh-status-item.is-live small { color: #8be6c3; }
 .dl-back { justify-self: start; padding: 9px 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface-soft); font: inherit; font-size: 16.5px; font-weight: 700; cursor: pointer; }
 .dl-back:hover { border-color: rgba(70,140,250,.6); }
 .dl-section-title { margin: 6px 0 0; font-size: 24px; }
+.dl-tabs { display: flex; gap: 10px; }
+.dl-tab { flex: 1; padding: 12px 18px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--surface-soft); font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; transition: background .15s, border-color .15s; }
+.dl-tab:hover { border-color: rgba(70,140,250,.6); }
+.dl-tab.is-active { color: #123c78; border-color: #6fa2f0; background: linear-gradient(135deg, #eaf3ff, #d3e5ff); box-shadow: 0 6px 16px rgba(44,117,239,.18); }
+html[data-theme="dark"] .dl-tab.is-active { color: #e6f0ff; border-color: rgba(110,170,255,.5); background: linear-gradient(135deg, rgba(70,130,230,.34), rgba(50,100,200,.26)); box-shadow: none; }
 .dl-steps { margin: 0; padding-left: 26px; display: grid; gap: 14px; font-size: 18.5px; line-height: 1.75; color: var(--ink); }
 .dl-steps li::marker { color: var(--blue); font-weight: 800; }
 .dl-empty { margin: 0; color: var(--muted); font-size: 17px; }
