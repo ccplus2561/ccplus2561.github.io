@@ -6,7 +6,7 @@
   // 版本資料來自各作品的 json（latest_ver、download_url、history）。
   var APPS = {
     screentoolkit: {
-      name: 'ScreenToolkit (螢幕工具組)',
+      title: ['ScreenToolkit', '螢幕工具組'],
       short: 'ScreenToolkit',
       json: '/updates/Windows/screentoolkit.json',
       icon: '/assets/images/screentoolkit_logo.png',
@@ -34,25 +34,44 @@
   var filters = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
   var emptyEl = document.getElementById('os-empty');
 
-  // ---- filter ----
-  function applyFilter(tag) {
+  // ---- filter + search（搜尋名稱、版本，比對寬鬆）----
+  var searchInput = document.getElementById('os-search');
+  var currentTag = 'all';
+
+  function norm(str) { return String(str || '').toLowerCase().replace(/\s+/g, ''); }
+
+  function haystack(card) {
+    var ver = card.getAttribute('data-version') || '';
+    return norm([card.getAttribute('data-search'), card.textContent, ver, ver.replace(/^v/i, '')].join(' '));
+  }
+
+  function applyFilter() {
+    var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var tokens = q ? q.split(/\s+/).map(norm).filter(Boolean) : [];
     var shown = 0;
     cards.forEach(function (card) {
       var tags = (card.getAttribute('data-tags') || '').split(' ');
-      var show = tag === 'all' || tags.indexOf(tag) !== -1;
+      var okTag = currentTag === 'all' || tags.indexOf(currentTag) !== -1;
+      var hay = haystack(card);
+      var okQuery = tokens.every(function (t) { return hay.indexOf(t) !== -1 || hay.indexOf(t.replace(/^v/, '')) !== -1; });
+      var show = okTag && okQuery;
       card.hidden = !show;
       if (show) shown++;
     });
     filters.forEach(function (btn) {
-      var on = btn.getAttribute('data-filter') === tag;
+      var on = btn.getAttribute('data-filter') === currentTag;
       btn.classList.toggle('is-active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if (emptyEl) emptyEl.hidden = shown !== 0;
+    if (emptyEl) {
+      emptyEl.hidden = shown !== 0;
+      emptyEl.textContent = q ? '找不到符合「' + searchInput.value.trim() + '」的作品。' : '這個分類目前沒有作品，敬請期待。';
+    }
   }
   filters.forEach(function (btn) {
-    btn.addEventListener('click', function () { applyFilter(btn.getAttribute('data-filter')); });
+    btn.addEventListener('click', function () { currentTag = btn.getAttribute('data-filter'); applyFilter(); });
   });
+  if (searchInput) searchInput.addEventListener('input', applyFilter);
 
   if (!modal || !cards.length) return;
 
@@ -181,7 +200,8 @@
     lastTrigger = trigger || null;
     var cfg = APPS[key];
     var info = data[key];
-    titleEl.textContent = cfg.name;
+    titleEl.textContent = '';
+    cfg.title.forEach(function (t) { titleEl.appendChild(el('span', null, t)); });
     verEl.textContent = info ? info.latest_ver : '';
     verEl.hidden = !info;
     iconEl.src = cfg.icon;
@@ -220,6 +240,7 @@
     var pill = card.querySelector('[data-role="pill"]');
     var bottom = card.querySelector('[data-role="bottom"]');
     if (bottom) bottom.textContent = hasLog(info) ? '下載・安裝教學・更新日誌' : '下載・安裝教學';
+    if (info && info.latest_ver) card.setAttribute('data-version', info.latest_ver);
     if (info && info.latest_ver) {
       pill.className = 'status-pill status-live';
       pill.textContent = '';
@@ -253,6 +274,7 @@
       .catch(function () { data[key] = null; })
       .then(function () {
         updateCard(card, key);
+        applyFilter();
         if (modal.open && current === key) open(key, lastTrigger);
       });
   });

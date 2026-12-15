@@ -56,6 +56,10 @@
   <main id="main" class="projects-page opensource-page">
     <section class="page-hero page-width" aria-labelledby="page-title">
       <a class="back-lobby back-lobby-btn" href="/"><span class="back-arrow" aria-hidden="true">←</span>回到大廳</a>
+      <label class="os-search" for="os-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="os-search" type="search" placeholder="搜尋名稱、版本…" autocomplete="off" spellcheck="false">
+      </label>
       <div class="mh-hero">
         <div class="mh-hero-logo os-hero-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 8v22m0 0-9-9m9 9 9-9M9 33v4.5A2.5 2.5 0 0 0 11.5 40h25a2.5 2.5 0 0 0 2.5-2.5V33"/></svg></div>
         <div class="mh-hero-copy">
@@ -71,9 +75,9 @@
         <button class="os-filter-btn" type="button" data-filter="android" aria-pressed="false">Android</button>
       </div>
       <div class="project-grid" id="project-grid">
-        <a class="project-card project-card-featured" href="#screentoolkit" role="button" aria-haspopup="dialog" data-app="screentoolkit" data-tags="windows">
-          <div class="project-card-top"><div class="project-icon icon-img"><img src="/assets/images/screentoolkit_logo.png" alt="" width="56" height="56"></div><span class="status-pill status-planned" data-role="pill">載入中</span></div>
-          <h3>ScreenToolkit (螢幕工具組)</h3><p>螢幕錄影、放大、滑鼠效果等螢幕小工具。<span class="os-tag">Windows</span></p>
+        <a class="project-card project-card-featured" href="#screentoolkit" role="button" aria-haspopup="dialog" data-app="screentoolkit" data-tags="windows" data-search="screentoolkit 螢幕工具組 螢幕 工具 錄影 放大 滑鼠 windows">
+          <div class="project-card-top"><div class="project-icon icon-img"><img src="/assets/images/screentoolkit_logo.png" alt="" width="56" height="56"></div><div class="os-meta"><span class="os-tag">Windows</span><span class="status-pill status-planned" data-role="pill">載入中</span></div></div>
+          <h3><span>ScreenToolkit</span><span>螢幕工具組</span></h3><p>螢幕錄影、放大、滑鼠效果等螢幕小工具。</p>
           <div class="project-card-bottom"><span data-role="bottom">下載・安裝教學</span><b aria-hidden="true">↗</b></div>
         </a>
       </div>
